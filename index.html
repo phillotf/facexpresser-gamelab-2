@@ -171,7 +171,8 @@ details.gset summary em{font-style:normal;color:var(--mute);font-weight:500}
 #asst .chips{display:flex;gap:8px;flex-wrap:wrap}#asst .chip{background:#1d2766;border:2px solid #3b4aa8;border-radius:12px;padding:clamp(7px,1.4vh,12px) 14px;font:700 15px Figtree,sans-serif;color:#fff;cursor:pointer}#asst .chip.on{background:#ffd600;color:#111;border-color:#ffd600}#asst .chip.hc{border-color:#69f0ae}
 #asst .abot{display:flex;gap:12px;margin-top:clamp(6px,1.5vh,16px);padding-top:clamp(6px,1vh,10px);border-top:2px solid #2e3a8a}#asst .abot .btn{flex:1;padding:clamp(10px,2vh,16px) 8px;font:800 19px Figtree,sans-serif;border-radius:14px;border:3px solid #3b4aa8;background:#1d2766;color:#fff;cursor:pointer}
 #asst .abot .btn.y{background:#ffd600;color:#111;border-color:#ffd600}#asst .abot .btn.r{background:#5a1d2e;border-color:#c0425f}
-#ppbtn{position:fixed;left:14px;bottom:14px;z-index:25;width:64px;height:64px;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:rgba(10,14,50,.55);color:#fff;font:800 26px Figtree,sans-serif;cursor:pointer;display:none}.pi .pa svg{width:100%;height:100%;display:block}
+#ppbtn{position:fixed;left:14px;bottom:14px;z-index:45;height:60px;padding:0 20px 0 16px;border-radius:30px;border:3px solid #ffd600;background:rgba(10,14,50,.85);color:#fff;font:800 22px Figtree,sans-serif;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}#ppbtn:hover{background:#ffd600;color:#111}
+.appver{font-size:13px;color:var(--mute);font-weight:600}.pi .pa svg{width:100%;height:100%;display:block}
 .pi .pl{font-weight:800;font-size:clamp(26px,3.4vw,52px);padding:1.2vh 1vw}
 .pi .pl.big{font-size:clamp(40px,6vw,92px)}.pi .pl.sm{font-size:clamp(24px,2.8vw,44px)}
 .pi .ps{font-size:clamp(16px,1.7vw,26px);color:#aab2dc;padding:0 1.2vw 1.6vh}
@@ -235,7 +236,7 @@ details.gset summary em{font-style:normal;color:var(--mute);font-weight:500}
 </style>
 </head>
 <body>
-<button id="ppbtn" aria-label="Game settings" title="Game settings (P / Esc / M)">⚙</button>
+<button id="ppbtn" aria-label="Menu" title="Menu (P / Esc / M)">⚙ Menu</button>
 <div id="asst"></div>
 <div id="spd"><button id="spdUp" aria-label="Faster">▲</button><b id="spdV"></b><small>speed</small><button id="spdDn" aria-label="Slower">▼</button></div>
 <div id="rep"></div>
@@ -250,7 +251,7 @@ details.gset summary em{font-style:normal;color:var(--mute);font-weight:500}
 <symbol id="a-plat" viewBox="0 0 400 260"><defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8fe0"/><stop offset="1" stop-color="#fff0cc"/></linearGradient></defs><rect width="400" height="260" fill="url(#sk3)"/><circle cx="330" cy="50" r="22" fill="#fffde7"/><circle cx="90" cy="195" r="95" fill="#6dc176"/><circle cx="300" cy="205" r="80" fill="#7ccf84"/><rect y="200" width="400" height="60" fill="#8d6e63"/><rect y="196" width="400" height="12" fill="#7cb342"/><rect x="230" y="156" width="44" height="44" fill="#a1744a" stroke="#6b4a2c" stroke-width="4"/><path d="M234 160 L270 196 M270 160 L234 196" stroke="#6b4a2c" stroke-width="4"/><rect x="92" y="96" width="46" height="84" rx="18" fill="#2a79d8"/><circle cx="108" cy="122" r="9" fill="#fff"/><circle cx="128" cy="122" r="9" fill="#fff"/><circle cx="111" cy="123" r="4" fill="#111"/><circle cx="131" cy="123" r="4" fill="#111"/><rect x="94" y="100" width="42" height="9" rx="4" fill="#ff7043"/><ellipse cx="108" cy="182" rx="12" ry="7" fill="#263238"/><ellipse cx="130" cy="182" rx="12" ry="7" fill="#263238"/></symbol>
 </defs></svg>
 <div id="menu">
-  <header class="sethead"><div><h1 id="setLogo" style="line-height:0">FaceXPresser Game Lab</h1></div>
+  <header class="sethead"><div><h1 id="setLogo" style="line-height:0">FaceXPresser Game Lab</h1><div class="appver" id="appVer"></div></div>
     <button class="cbtn go big" id="goPlayer">▶ Start player mode</button></header>
   <nav id="tabs" role="tablist"><button data-tab="start">🏁 Main</button><button data-tab="more">⚙ More settings</button><button data-tab="log">📊 Reports &amp; skills</button><button data-tab="try">🧪 Assess</button></nav>
   <section class="tab" data-tab="start" hidden>
@@ -526,7 +527,7 @@ const Music={timer:null,kind:null,tr:null,step:0,next:0,nb:null,
     if(p.stab&&p.stab[i]==='x') for(const n of ch) this.note(n+12,t,sd*0.5,'square',0.06);
     if(p.pad&&i===0) for(const n of ch) this.note(n,t,sd*7.5,'sine',0.11);
     this.next+=sd;this.step++;}}};
-let LGN=0;function logoSVG(h,opts){opts=opts||{};const gid='lgw'+(++LGN);const icon='<g><ellipse cx="50" cy="104" rx="46" ry="11" fill="#000" opacity=".35"/><rect x="6" y="80" width="88" height="24" rx="12" fill="#37474f"/><ellipse cx="50" cy="80" rx="44" ry="19" fill="#ffd600" stroke="#111" stroke-width="3"/>'+
+const APPVER='42 · 1 Dec 2026';let LGN=0;function logoSVG(h,opts){opts=opts||{};const gid='lgw'+(++LGN);const icon='<g><ellipse cx="50" cy="104" rx="46" ry="11" fill="#000" opacity=".35"/><rect x="6" y="80" width="88" height="24" rx="12" fill="#37474f"/><ellipse cx="50" cy="80" rx="44" ry="19" fill="#ffd600" stroke="#111" stroke-width="3"/>'+
   '<ellipse cx="138" cy="104" rx="46" ry="11" fill="#000" opacity=".35"/><rect x="94" y="80" width="88" height="24" rx="12" fill="#37474f"/><ellipse cx="138" cy="80" rx="44" ry="19" fill="#00b0ff" stroke="#111" stroke-width="3"/>'+
   '<circle cx="94" cy="34" r="30" fill="url(#'+gid+')" stroke="#111" stroke-width="3"/><path d="M78 30q7-7 14 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="105" cy="29" r="4.5" fill="#111"/><path d="M79 42q15 14 30 0" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M128 2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff"/></g>';
   const defs='<defs><radialGradient id="'+gid+'" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff9c4"/><stop offset=".5" stop-color="#ffd600"/><stop offset="1" stop-color="#f57f17"/></radialGradient></defs>';
@@ -847,7 +848,7 @@ function asRender(){if(!asOpen||!G) return;const m=G.mode,gk=m.game,ks=asKeys(),
   if(m.head) al+=chip('hc','⌖ Centre head',false,'hc')+chip('hm','Head: '+(window.SGL.headInfo?SGL.headInfo().mode:''),false);
   $('asst').innerHTML='<div class="ap"><div class="ah"><h2>⚙ '+esc(GAMENAMES[gk]+' · '+m.name)+'</h2><span class="pill">⏸ game paused</span></div><div class="abody"><div class="secT">THIS GAME</div>'+rows+
     '<div class="secT">ALWAYS HERE</div><div class="chips">'+al+'</div><div class="note" id="asMsg" style="min-height:18px;margin-top:4px;color:#ffd600"></div></div>'+
-    '<div class="abot"><button class="btn y" data-as="back">▶ Back to game</button><button class="btn" data-as="again">↺ Start again</button><button class="btn" data-as="change">🎮 Change game</button><button class="btn r" data-as="finish">🏁 Finish</button></div></div>';}
+    '<div class="appver" style="text-align:right;margin-top:4px">Version '+APPVER+'</div><div class="abot"><button class="btn y" data-as="back">▶ Back to game</button><button class="btn" data-as="again">↺ Start again</button><button class="btn" data-as="change">🎮 Change game</button><button class="btn r" data-as="finish">🏁 Finish</button></div></div>';}
 function asClick(e){const b=e.target.closest('[data-as]');if(!b){if(e.target.id==='asst') asClose();return;}const a=b.dataset.as;ensureAudio();
   if(a==='+'||a==='-') return asStep(b.dataset.k,a==='+'?1:-1);
   if(a.startsWith('p:')){const p=a.slice(2),gk=G.mode.game;SET[gk].preset=p;Object.assign(SET[gk],PRESETS[gk][p]);saveGame();syncSet(gk);if(game&&game.refresh) game.refresh();if(game&&game.X!==undefined) for(const k of asKeys()) if(ALIVE[k]) ALIVE[k](game,SET[gk][k]);return asRender();}
@@ -2367,7 +2368,7 @@ const spdSet=d=>{const c=SET.head;c.pickSp=Math.max(20,Math.min(400,c.pickSp+d))
 $('spdUp').onclick=e=>{e.stopPropagation();spdSet(10);};$('spdDn').onclick=e=>{e.stopPropagation();spdSet(-10);};
 $('ppbtn').onclick=e=>{e.stopPropagation();ensureAudio();asOpenW();};
 $('asst').addEventListener('click',asClick);
-$('setLogo').innerHTML=logoSVG(96);
+$('setLogo').innerHTML=logoSVG(96);$('appVer').textContent='Version '+APPVER+' · in a game: ⚙ Menu button (bottom left) or P / Esc';
 {const l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 190"><rect width="190" height="190" rx="40" fill="#0b1030"/><g transform="translate(1,36)">'+logoSVG(0,{icon:1}).replace(/^<svg[^>]*>/,'').replace('</svg>','')+'</g></svg>');document.head.appendChild(l);}
 buildMenu();renderLog();fillVoices();if(window.speechSynthesis) speechSynthesis.onvoiceschanged=fillVoices;$('vTest').onclick=()=>{ensureAudio();sGood();setTimeout(sCoin,350);setTimeout(sFanfare,700);setTimeout(()=>say('Hello. This is the voice for the choices.'),1500);};
 setTab(tab);refreshSetup();renderRepList();if(P.mode==='player'&&!firstRun) showPlayer('home');else if(SESS) sessEnd(true);
