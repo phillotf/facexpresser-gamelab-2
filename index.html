@@ -208,7 +208,7 @@ details.gset summary em{font-style:normal;color:var(--mute);font-weight:500}
 .qstep{display:flex;gap:8px}.qstep .qb{flex:1;font-size:24px}
 #qdrawer hr{border:0;border-top:1px solid #2a3380;margin:10px 0}
 #hcal{position:fixed;right:12px;left:auto;bottom:20px;z-index:43;display:none;min-height:60px;max-width:260px;padding:0 20px;border-radius:30px;border:3px solid #69f0ae;background:rgba(10,20,50,.92);color:#fff;font:800 18px Figtree,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 24px rgba(0,0,0,.5)}#hcal.busy{background:#ffd600;color:#111;border-color:#fff}
-.mss{display:flex;flex-direction:column;gap:3px;width:230px}
+.mss{display:flex;flex-direction:column;gap:3px;width:250px}.msl span:not(.msv){overflow:hidden;text-overflow:ellipsis;min-width:0}.msv{flex:none;font-size:14px}
 #mstrip{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:44;display:none;flex-direction:column;gap:10px;background:rgba(10,14,50,.8);border:2px solid #3b4aa8;border-radius:16px;padding:8px 10px;font-family:Figtree,Segoe UI,sans-serif}
 .msl{display:flex;align-items:center;gap:6px;font:600 12px Figtree,sans-serif;color:#cfd5ff;white-space:nowrap;overflow:hidden}.msl b{color:#fff;font-weight:800}.msv{margin-left:auto;color:#ffd600;font-weight:800}
 .msd{width:12px;height:12px;border-radius:50%;background:#2a3170;flex:none;border:1px solid #4a55a8}.msd.on{background:#69f0ae;box-shadow:0 0 8px #69f0ae;border-color:#b9ffd9}
@@ -216,6 +216,7 @@ details.gset summary em{font-style:normal;color:var(--mute);font-weight:500}
 .msm{position:relative;flex:1;height:22px;border-radius:8px;background:#0c1238;border:1px solid #34408a;touch-action:none;cursor:ew-resize}
 .msm em{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#ffd600,#fff8c4)}.msm.s1 em{background:linear-gradient(90deg,#ea80fc,#fde4ff)}
 .msm u{position:absolute;top:-5px;bottom:-5px;width:7px;margin-left:-3.5px;background:#ff5252;border-radius:4px;box-shadow:0 0 6px #ff5252}
+.mtk{position:absolute;inset:0;pointer-events:none}.mtk i{position:absolute;top:0;bottom:0;width:0;border-left:1px solid rgba(255,255,255,.18);font:700 9px Figtree,sans-serif;font-style:normal;color:rgba(255,255,255,.55);line-height:22px;text-indent:-3px}
 .msh s{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.2);text-decoration:none}.msh em{width:16px;height:16px;top:2px;border-radius:50%;margin-left:-8px;background:#69f0ae}
 #smon{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:42;display:none;align-items:center}
 #smtap{width:54px;height:190px;background:rgba(8,12,40,.55);border:0;border-radius:0 14px 14px 0;padding:0 0 0 8px;display:flex;gap:8px;align-items:center;cursor:pointer;touch-action:manipulation;opacity:.95;-webkit-tap-highlight-color:transparent}
@@ -538,7 +539,7 @@ const Music={timer:null,kind:null,tr:null,step:0,next:0,nb:null,
     if(p.stab&&p.stab[i]==='x') for(const n of ch) this.note(n+12,t,sd*0.5,'square',0.06);
     if(p.pad&&i===0) for(const n of ch) this.note(n,t,sd*7.5,'sine',0.11);
     this.next+=sd;this.step++;}}};
-const APPVER='44 · 1 Dec 2026';let LGN=0;function logoSVG(h,opts){opts=opts||{};const gid='lgw'+(++LGN);const icon='<g><ellipse cx="50" cy="104" rx="46" ry="11" fill="#000" opacity=".35"/><rect x="6" y="80" width="88" height="24" rx="12" fill="#37474f"/><ellipse cx="50" cy="80" rx="44" ry="19" fill="#ffd600" stroke="#111" stroke-width="3"/>'+
+const APPVER='45 · 1 Dec 2026';let LGN=0;function logoSVG(h,opts){opts=opts||{};const gid='lgw'+(++LGN);const icon='<g><ellipse cx="50" cy="104" rx="46" ry="11" fill="#000" opacity=".35"/><rect x="6" y="80" width="88" height="24" rx="12" fill="#37474f"/><ellipse cx="50" cy="80" rx="44" ry="19" fill="#ffd600" stroke="#111" stroke-width="3"/>'+
   '<ellipse cx="138" cy="104" rx="46" ry="11" fill="#000" opacity=".35"/><rect x="94" y="80" width="88" height="24" rx="12" fill="#37474f"/><ellipse cx="138" cy="80" rx="44" ry="19" fill="#00b0ff" stroke="#111" stroke-width="3"/>'+
   '<circle cx="94" cy="34" r="30" fill="url(#'+gid+')" stroke="#111" stroke-width="3"/><path d="M78 30q7-7 14 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="105" cy="29" r="4.5" fill="#111"/><path d="M79 42q15 14 30 0" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M128 2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff"/></g>';
   const defs='<defs><radialGradient id="'+gid+'" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff9c4"/><stop offset=".5" stop-color="#ffd600"/><stop offset="1" stop-color="#f57f17"/></radialGradient></defs>';
@@ -2609,13 +2610,14 @@ smp.addEventListener('pointercancel',()=>{if(drag){drag=null;save();}});
 const ms=document.createElement('div');ms.id='mstrip';document.body.appendChild(ms);let msKey='',msDrag=null;
 function msRender(gs,ha){let h='';
   for(const i of gs){h+='<div class="mss"><div class="msl"><i class="msd" id="msd'+i+'"></i><b>Switch '+(i+1)+'</b><span>'+GEST[C.g[i]].l+'</span><span class="msv" id="msv'+i+'"></span></div>'+
-    '<div class="msr"><button data-ms="less" data-i="'+i+'" title="Less sensitive">−</button><div class="msm s'+i+'" data-i="'+i+'" id="msm'+i+'"><em></em><u></u></div><button data-ms="more" data-i="'+i+'" title="More sensitive">+</button></div></div>';}
+    '<div class="msr"><button data-ms="dn" data-i="'+i+'" title="Lower = easier to trigger">−</button><div class="msm s'+i+'" data-i="'+i+'" id="msm'+i+'"><em></em><b class="mtk">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<i style="left:'+(n*10-5)+'%">'+n+'</i>').join('')+'</b><u></u></div><button data-ms="up" data-i="'+i+'" title="Higher = harder to trigger">+</button></div></div>';}
   if(ha) h+='<div class="mss"><div class="msl"><i class="msd" id="msdh"></i><b>Head</b><span>'+C.head.mode+'</span><span class="msv" id="msvh"></span></div>'+
-    '<div class="msr"><button data-ms="hless" title="Less sensitive">−</button><div class="msm msh" id="msmh"><s></s><em></em></div><button data-ms="hmore" title="More sensitive">+</button></div></div>';
+    '<div class="msr"><button data-ms="hdn" title="Lower = smaller head movement needed">−</button><div class="msm msh" id="msmh"><s></s><em></em></div><button data-ms="hup" title="Higher = bigger head movement needed">+</button></div></div>';
   ms.innerHTML=h;}
 ms.addEventListener('click',e=>{const b=e.target.closest('button[data-ms]');if(!b) return;const a=b.dataset.ms,i=Number(b.dataset.i);
-  if(a==='more') C.thr[i]=clampv(r2(C.thr[i]-0.03),0.05,0.95);else if(a==='less') C.thr[i]=clampv(r2(C.thr[i]+0.03),0.05,0.95);
-  else if(a==='hmore'){C.head.reach=hc(C.head.reach-10,30,300);syncHead();}else if(a==='hless'){C.head.reach=hc(C.head.reach+10,30,300);syncHead();}
+  const lv=v=>Math.max(1,Math.min(10,Math.round(v*10)));
+  if(a==='dn') C.thr[i]=Math.max(0.1,(lv(C.thr[i])-1)/10);else if(a==='up') C.thr[i]=Math.min(0.95,(lv(C.thr[i])+1)/10);
+  else if(a==='hdn'||a==='hup'){const L=Math.max(1,Math.min(10,Math.round((C.head.reach-30)/30)+1))+(a==='hup'?1:-1);C.head.reach=hc(30+(Math.max(1,Math.min(10,L))-1)*30,30,300);syncHead();}
   save();if(typeof syncUI==='function') syncUI();});
 const msSet=e=>{if(!msDrag) return;const r=msDrag.getBoundingClientRect(),i=Number(msDrag.dataset.i);C.thr[i]=clampv(r2((e.clientX-r.left)/r.width),0.05,0.95);if(typeof syncUI==='function') syncUI();};
 ms.addEventListener('pointerdown',e=>{const m=e.target.closest('.msm[data-i]');if(!m) return;msDrag=m;try{m.setPointerCapture(e.pointerId);}catch(_){}msSet(e);e.preventDefault();});
@@ -2627,9 +2629,9 @@ function msUpdate(show,ha){const st=window.SGL?SGL.state:'menu',vis=show&&['read
   if(ms.style.display!=='flex') ms.style.display='flex';ms.style.flexDirection='column';
   const phys=window.SGL&&SGL.swState?SGL.swState():[false,false];
   for(const i of gs){const m=$('msm'+i);if(!m) continue;m.firstElementChild.style.width=(clampv(ema[i],0,1)*100)+'%';m.lastElementChild.style.left=(C.thr[i]*100)+'%';
-    $('msd'+i).classList.toggle('on',!!(act[i]||phys[i]));const t='sens '+Math.round((1-C.thr[i])*100)+'%';if($('msv'+i).textContent!==t) $('msv'+i).textContent=t;}
+    $('msd'+i).classList.toggle('on',!!(act[i]||phys[i]));const t=Math.max(1,Math.min(10,Math.round(C.thr[i]*10)))+'/10';if($('msv'+i).textContent!==t) $('msv'+i).textContent=t;}
   if(ha){const m=$('msmh');if(m){const hs=headSteer();m.lastElementChild.style.left=(50+clampv(hs,-1,1)*48)+'%';m.lastElementChild.style.background=hOk?'#69f0ae':'#777';const dz=C.head.dead;m.firstElementChild.style.left=(50-dz/2)+'%';m.firstElementChild.style.width=dz+'%';
-    $('msdh').classList.toggle('on',hOk);const t='sens '+Math.round(10000/C.head.reach)+'%';if($('msvh').textContent!==t) $('msvh').textContent=t;}}}
+    $('msdh').classList.toggle('on',hOk);const t=Math.max(1,Math.min(10,Math.round((C.head.reach-30)/30)+1))+'/10';if($('msvh').textContent!==t) $('msvh').textContent=t;}}}
 function smLoop(){requestAnimationFrame(smLoop);
   const hg=$('hdDot');if(hg&&hg.offsetParent){hg.style.left=(50+headSteer()*46)+'%';hg.style.background=hOk?'#69f0ae':'#555';}
   const st=window.SGL?SGL.state:'menu',ha=!!(window.SGL&&SGL.headActive&&SGL.headActive()),anyG=C.g.some(x=>x!=='off'),show=C.mon!==false&&['player','ready','play','paused','results'].includes(st)&&(anyG||ha);

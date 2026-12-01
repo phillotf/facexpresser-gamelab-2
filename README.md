@@ -196,3 +196,6 @@ Bake a cake (cause & effect), Flip the pancake (timing), Pour the milk (hold & r
 
 ## Princess edition (index_girl.html)
 Same app and logic, fairy-tale look: plum and pink colours, logo with a crown and "PRINCESS GAME LAB", Princess Drive (pink bonnet, hearts instead of coins, purple cones), Magic Bubbles, Fairy Jump (pink princess runner, gift boxes), Castle Explorer (pastel castle walls), Fairy Skills, Cupcake Kitchen, Magic Mirror (unicorn, crown, butterfly pictures), Princess Music, softer music, "Sparkly work!" celebrations and a sticker book – a new sticker after every game, shown on the home screen. It keeps its own settings, reports and stickers (separate from the standard version). Open it on GitHub Pages as …/index_girl.html.
+
+### v45
+- Live monitors: − lowers the level (line moves left), + raises it; 1–10 scale.
