@@ -204,3 +204,6 @@ Same app and logic, fairy-tale look: plum and pink colours, logo with a crown an
 - Head level 1–10 now spans reach 10%–130% (finer, more sensitive low end).
 - Smaller monitors pinned to the far left; bar is red below the threshold line, green above.
 - Session report no longer opens automatically on leaving player mode; a small "Session report saved – Open" notice appears instead.
+
+### v47
+- Start countdown is now 5 seconds, with a simple "how to play" screen for every game and skill game (2–3 big lines with pictures, e.g. "You walk by yourself", "Turn your head to steer").
