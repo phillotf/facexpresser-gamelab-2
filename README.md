@@ -199,3 +199,8 @@ Same app and logic, fairy-tale look: plum and pink colours, logo with a crown an
 
 ### v45
 - Live monitors: − lowers the level (line moves left), + raises it; 1–10 scale.
+
+### v46
+- Head level 1–10 now spans reach 10%–130% (finer, more sensitive low end).
+- Smaller monitors pinned to the far left; bar is red below the threshold line, green above.
+- Session report no longer opens automatically on leaving player mode; a small "Session report saved – Open" notice appears instead.
