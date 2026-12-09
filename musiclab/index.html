@@ -75,6 +75,22 @@ body.playing{touch-action:none;overscroll-behavior:none}
 #res .sum div{display:flex;justify-content:space-between;font-size:20px;padding:8px 4px;border-bottom:1px solid var(--b)}
 #res .choices{display:flex;gap:18px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 #res .card{min-height:0;width:260px;text-align:center}
+/* live sensitivity strip + head centre button (during activities) */
+#hcal{position:fixed;right:12px;bottom:12px;z-index:6;display:none;min-height:56px;max-width:300px;padding:0 20px;border-radius:28px;border:3px solid #69f0ae;background:rgba(10,20,50,.92);color:#fff;font-weight:800;font-size:18px;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#hcal.busy{background:var(--acc);color:#111;border-color:#fff}
+#mstrip{position:fixed;left:2px;top:50%;transform:translateY(-50%);z-index:6;display:none;flex-direction:column;gap:7px;background:rgba(10,14,50,.78);border:1px solid #3b4aa8;border-radius:10px;padding:6px 7px}
+.mshd{font-size:10px;font-weight:700;color:#9aa3d6;text-align:center;white-space:nowrap}
+.mss{display:flex;flex-direction:column;gap:3px;width:190px}
+.msl{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#cfd5ff;white-space:nowrap;overflow:hidden}.msl b{color:#fff;font-weight:800}.msl span:not(.msv){overflow:hidden;text-overflow:ellipsis;min-width:0}
+.msv{margin-left:auto;flex:none;color:#ffd600;font-weight:800;font-size:12px}
+.msd{width:10px;height:10px;border-radius:50%;background:#2a3170;flex:none;border:1px solid #4a55a8}.msd.on{background:#69f0ae;box-shadow:0 0 8px #69f0ae;border-color:#b9ffd9}
+.msr{display:flex;align-items:center;gap:4px}.msr button{width:30px;height:26px;border-radius:7px;border:1px solid #3b4aa8;background:#1d2766;color:#fff;font-weight:800;font-size:17px;padding:0;cursor:pointer;touch-action:manipulation;flex:none}.msr button:active{background:#ffd600;color:#111}
+.msz{font-size:11px;font-weight:600;color:#cfd5ff}.msz span:first-child{margin-right:auto}.msz .msv{margin-left:0;min-width:30px;text-align:center}
+.msm{position:relative;flex:1;height:18px;border-radius:6px;background:#0c1238;border:1px solid #34408a;touch-action:none;cursor:ew-resize}
+.msm em{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#e5484d;transition:background .1s}.msm.hit em{background:#3ddc84}
+.msm u{position:absolute;top:-4px;bottom:-4px;width:5px;margin-left:-2.5px;background:#fff;border-radius:3px;box-shadow:0 0 0 1px #111,0 0 5px #000}
+.mtk{position:absolute;inset:0;pointer-events:none}.mtk i{position:absolute;top:0;bottom:0;width:0;border-left:1px solid rgba(255,255,255,.18);font-size:7px;font-weight:700;font-style:normal;color:rgba(255,255,255,.6);line-height:18px;text-indent:-2px;z-index:1}
+.msh{cursor:default}.msh s{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.2);text-decoration:none}.msh em{width:16px;height:16px;top:0;border-radius:50%;margin-left:-8px;background:#69f0ae}
 </style>
 </head>
 <body>
@@ -110,7 +126,8 @@ body.playing{touch-action:none;overscroll-behavior:none}
       <div class="row">
         <label class="c"><input type="checkbox" id="camSwap"> Swap left / right (if winks or head move the wrong way)</label>
         <label class="c"><input type="checkbox" id="camPrev"> Show small camera picture during activities</label>
-        <label class="c"><input type="checkbox" id="camAuto"> Start camera automatically</label></div>
+        <label class="c"><input type="checkbox" id="camAuto"> Start camera automatically</label>
+        <label class="c"><input type="checkbox" id="camMon"> Show the sensitivity strip (left edge) during activities</label></div>
     </div>
     <div class="box">
       <h3>⌨ Keyboard / switch interface</h3>
@@ -131,10 +148,12 @@ body.playing{touch-action:none;overscroll-behavior:none}
       <div class="small">Used by the head activities. Start the camera on the Switches tab first (or use the ← → arrow keys to test).</div>
       <div class="row">
         <label class="f"><span>Move by</span><select id="hMode"><option value="turn">Turn (look left / right)</option><option value="tilt">Tilt (ear to shoulder)</option><option value="lean">Lean (slide sideways)</option></select></label>
-        <label class="f"><span>Movement needed for full left/right <b id="vRange"></b></span><input type="range" id="hRange" min="4" max="45" step="1"></label>
+        <label class="f"><span>Reach – movement needed for full left/right (lower = more sensitive) <b id="vRange"></b></span><input type="range" id="hRange" min="10" max="300" step="5"></label>
         <label class="f"><span>Still zone in the middle <b id="vDead"></b></span><input type="range" id="hDead" min="0" max="40" step="1"></label>
       </div>
-      <div class="row"><button class="btn pri" id="hCentre">⌖ Set centre (look straight)</button><span class="msg" id="hMsg"></span></div>
+      <div class="row"><button class="btn pri" id="hCal">↔ Calibrate head (10 s: straight, left, right)</button><button class="btn" id="hCentre">⌖ Centre only (look straight)</button></div>
+      <div class="msg" id="hMsg"></div>
+      <div class="small">Calibrate measures the centre and how far the head really moves to each side, so a weaker side still reaches the end. It also sets the still zone from how steady the head is. Then fine-tune with Reach and Still zone, here or on the strip during activities.</div>
       <div class="hbar" id="hbar"><u id="hdz"></u><i id="hcur"></i></div>
       <h3>Nod</h3>
       <div class="row">
@@ -173,6 +192,8 @@ body.playing{touch-action:none;overscroll-behavior:none}
 <canvas id="cv"></canvas>
 <div id="hud"><span id="hudL"></span><span id="hudM"></span><span id="hudR"></span></div>
 <button class="btn" id="stopb">✕ Stop</button>
+<button class="btn" id="hcal">⌖ Centre head</button>
+<div id="mstrip"></div>
 <div id="camhud"><video id="camv2" playsinline muted></video><div class="dots"><i id="cd0">1</i><i id="cd1">2</i></div></div>
 
 <!-- ================= RESULTS ================= -->
@@ -196,11 +217,12 @@ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 
 /* ================= SETTINGS ================= */
 const DEF={nsw:1,acceptMs:0,debounceMs:150,mouse:true,exitHold:5,vol:0.8,len:3,scanMs:1600,speak:true,mode:'player',
-  cam:{g:['mouth','brow'],thr:[0.4,0.4],on:[60,60],off:[80,80],swap:false,prev:true,auto:true,dev:''},
-  head:{mode:'turn',range:20,dead:8,centre:{turn:0,tilt:0,lean:0},nod:0.035},act:{}};
+  cam:{g:['mouth','brow'],thr:[0.4,0.4],on:[60,60],off:[80,80],swap:false,prev:true,auto:true,dev:'',mon:true},
+  head:{mode:'turn',range:20,reach:100,ext:{},dead:8,centre:{turn:0,tilt:0,lean:0},nod:0.035},act:{}};
 let S=JSON.parse(JSON.stringify(DEF));
 function deepAssign(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object')deepAssign(a[k],b[k]);else a[k]=b[k];}}
-try{const v=JSON.parse(localStorage.getItem('fxml_set')||'null');if(v)deepAssign(S,v);if(!S.touchV){S.mouse=true;S.touchV=1;}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('fxml_set')||'null');if(v)deepAssign(S,v);if(!S.touchV){S.mouse=true;S.touchV=1;}
+  if(!S.head.rv){S.head.reach=Math.min(300,Math.max(10,Math.round(S.head.range/({turn:20,tilt:15,lean:12}[S.head.mode]||20)*100/5)*5));S.head.rv=1;}}catch(e){}
 const save=()=>{try{localStorage.setItem('fxml_set',JSON.stringify(S))}catch(e){}};
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem('fxml_log')||'[]')}catch(e){}
 const saveLog=()=>{try{localStorage.setItem('fxml_log',JSON.stringify(LOG.slice(-500)))}catch(e){}};
@@ -400,7 +422,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();physUp(e.code==='Space'?0:1,'key');}});
 const cvEl=$('cv');
 const PTR=new Map();
-function ptrDown(e){if(SCREEN!=='play'||!S.mouse)return;if(e.target&&e.target.closest&&e.target.closest('#stopb'))return;
+function ptrDown(e){if(SCREEN!=='play'||!S.mouse)return;if(e.target&&e.target.closest&&e.target.closest('#stopb,#hcal,#mstrip'))return;
   if(e.cancelable)e.preventDefault();ensureAudio();const i=e.button===2?1:0;PTR.set(e.pointerId,i);physDown(i,'p'+e.pointerId);}
 function ptrUp(e){if(!PTR.has(e.pointerId))return;const i=PTR.get(e.pointerId);PTR.delete(e.pointerId);physUp(i,'p'+e.pointerId);}
 addEventListener('pointerdown',ptrDown,{passive:false});
@@ -419,11 +441,11 @@ function route(type,i,dur){
 
 /* ================= HEAD ================= */
 const HEAD={ok:false,v:0,raw:0,pitch:0,base:null,nd:0,armed:true,sim:0,simT:0,nodT:0,minV:0,maxV:0};
-const HBASE={turn:1,tilt:1,lean:1};
+const HBASE={turn:20,tilt:15,lean:12};
 function headValue(){ // -1..1, positive = user's right
   let ok=HEAD.ok,raw=HEAD.raw-S.head.centre[S.head.mode];
   if(!CAM.running||!ok){if(performance.now()-HEAD.simT<60000||!CAM.running){return HEAD.sim;}return 0;}
-  const a=raw/S.head.range,dz=S.head.dead/100;if(Math.abs(a)<=dz)return 0;return Math.sign(a)*clamp((Math.abs(a)-dz)/(1-dz),0,1);}
+  const e=S.head.ext&&S.head.ext[S.head.mode],rg=Math.max(.5,(e?(raw<0?e.n:e.p)*0.85:HBASE[S.head.mode])*S.head.reach/100),a=raw/rg,dz=S.head.dead/100;if(Math.abs(a)<=dz)return 0;return Math.sign(a)*clamp((Math.abs(a)-dz)/(1-dz),0,1);}
 function headAvailable(){return CAM.running&&HEAD.ok||!CAM.running;}
 const NODL=new Set();
 function fireNod(){HEAD.nodT=performance.now();NODL.forEach(f=>f());}
@@ -1002,7 +1024,8 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-lastF)/1
     if(CUR&&S.exitHold>0)for(let i=0;i<2;i++)if(LG[i]&&c.started){const f=(t-LGT[i])/(S.exitHold*1000);if(f>.4){g.fillStyle='rgba(0,0,0,.4)';rr(W/2-160,H-70,320,40,20,'rgba(0,0,0,.5)');rr(W/2-160,H-70,320*clamp(f,0,1),40,20,'rgba(255,92,122,.7)');txt('Keep holding to stop…',W/2,H-50,18,'#fff');}}
   }
   if(SCREEN==='home'||SCREEN==='res')scanTick(t);
-  if(SCREEN==='setup')setupLive();}
+  if(SCREEN==='setup')setupLive();
+  monUpdate();}
 
 /* ================= SETUP UI ================= */
 const TABS=[['sw','🔘 Switches & camera'],['head','🙂 Head'],['acts','🎵 Activities'],['gen','⚙ General'],['log','📊 Results log']];
@@ -1020,23 +1043,78 @@ document.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>calibrate(+b.da
 function syncSetup(){
   document.querySelectorAll('input[name=nsw]').forEach(r=>r.checked=+r.value===S.nsw);$('swb1').style.display=S.nsw===2?'block':'none';
   [0,1].forEach(i=>{const q=k=>document.querySelector('[data-ci="'+i+'"][data-ck="'+k+'"]');q('g').value=C.g[i];q('thr').value=C.thr[i];q('on').value=C.on[i];$('cvt'+i).textContent=(+C.thr[i]).toFixed(2);$('cvo'+i).textContent=C.on[i]+' ms';$('ct'+i).style.left=C.thr[i]*100+'%';});
-  $('camSwap').checked=C.swap;$('camPrev').checked=C.prev;$('camAuto').checked=C.auto;$('sMouse').checked=S.mouse;
+  $('camSwap').checked=C.swap;$('camPrev').checked=C.prev;$('camAuto').checked=C.auto;$('camMon').checked=C.mon!==false;$('sMouse').checked=S.mouse;
   $('sAcc').value=S.acceptMs;$('vAcc').textContent=S.acceptMs+' ms';$('sDeb').value=S.debounceMs;$('vDeb').textContent=S.debounceMs+' ms';$('sExit').value=S.exitHold;$('vExit').textContent=S.exitHold?S.exitHold+' s':'off';
-  $('hMode').value=S.head.mode;$('hRange').value=S.head.range;$('vRange').textContent=S.head.range+(S.head.mode==='lean'?' %':'°');$('hDead').value=S.head.dead;$('vDead').textContent=S.head.dead+'%';$('hNod').value=S.head.nod;$('vNod').textContent=(+S.head.nod).toFixed(3);$('nodT').style.left=clamp(S.head.nod/0.12*100,0,100)+'%';
+  $('hMode').value=S.head.mode;$('hRange').value=S.head.reach;$('vRange').textContent=S.head.reach+'%';$('hDead').value=S.head.dead;$('vDead').textContent=S.head.dead+'%';$('hNod').value=S.head.nod;$('vNod').textContent=(+S.head.nod).toFixed(3);$('nodT').style.left=clamp(S.head.nod/0.12*100,0,100)+'%';
   $('gVol').value=S.vol;$('vVol').textContent=Math.round(S.vol*100)+'%';$('gLen').value=S.len;$('vLen').textContent=S.len?S.len+' min':'no limit';$('gScan').value=S.scanMs;$('vScan').textContent=(S.scanMs/1000).toFixed(1)+' s';$('gSpeak').checked=S.speak;$('gPlayer').checked=S.mode==='player';}
 document.querySelectorAll('input[name=nsw]').forEach(r=>r.onchange=()=>{S.nsw=+r.value;save();syncSetup();});
 const bind=(id,fn,ev)=>{$(id)[ev||'oninput']=e=>{fn(e.target);save();syncSetup();};};
 bind('camSwap',t=>C.swap=t.checked,'onchange');bind('camPrev',t=>C.prev=t.checked,'onchange');bind('camAuto',t=>C.auto=t.checked,'onchange');bind('sMouse',t=>S.mouse=t.checked,'onchange');
 bind('sAcc',t=>S.acceptMs=+t.value);bind('sDeb',t=>S.debounceMs=+t.value);bind('sExit',t=>S.exitHold=+t.value);
-bind('hMode',t=>{S.head.mode=t.value;S.head.range=t.value==='tilt'?15:t.value==='lean'?12:20;},'onchange');bind('hRange',t=>S.head.range=+t.value);bind('hDead',t=>S.head.dead=+t.value);bind('hNod',t=>S.head.nod=+t.value);
+bind('hMode',t=>{S.head.mode=t.value;},'onchange');bind('hRange',t=>S.head.reach=+t.value);bind('camMon',t=>C.mon=t.checked,'onchange');bind('hDead',t=>S.head.dead=+t.value);bind('hNod',t=>S.head.nod=+t.value);
 bind('gVol',t=>{S.vol=+t.value;if(master)master.gain.value=S.vol;});bind('gLen',t=>S.len=+t.value);bind('gScan',t=>S.scanMs=+t.value);bind('gSpeak',t=>S.speak=t.checked,'onchange');bind('gPlayer',t=>S.mode=t.checked?'player':'setup','onchange');
 $('gTest').onclick=()=>{ensureAudio();play('handpan',62);setTimeout(()=>drum('bigdrum'),400);setTimeout(()=>say('This is the voice.'),900);};
 $('camGo').onclick=()=>{CAM.running?camStop():camStart();};$('camDev').onchange=e=>{C.dev=e.target.value;save();if(CAM.running){camStop();camStart();}};
-$('hCentre').onclick=async()=>{if(!CAM.running){HEAD.sim=0;$('hMsg').textContent='Camera off – centre reset for arrow keys.';return;}
-  const smp=[];for(let k=0;k<15;k++){await wait(100);if(HEAD.ok)smp.push(HEAD.raw);}if(smp.length<5){$('hMsg').textContent='Cannot see a face – try again.';return;}
-  S.head.centre[S.head.mode]=avg(smp);HEAD.base=null;save();$('hMsg').textContent='✓ Centre set';sGood();setTimeout(()=>$('hMsg').textContent='',3000);};
+/* ===== head calibration ===== */
+let HCAL=null,hcalMsg='';
+const pctl=(a,q)=>{const b=a.slice().sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.max(0,Math.round(q*(b.length-1))))];};
+const HVERB={turn:'Turn',tilt:'Tilt',lean:'Lean'};
+function calInfo(){const e=S.head.ext&&S.head.ext[S.head.mode];if(!e)return 'Not calibrated yet for “'+S.head.mode+'” – press ↔ Calibrate head.';const mx=Math.max(e.n,e.p);return '✓ Calibrated ('+S.head.mode+') · left side '+Math.round(e.n/mx*100)+'% · right side '+Math.round(e.p/mx*100)+'% – both sides now give the full range.';}
+function hcalDone(ms){setTimeout(()=>{if(!HCAL)hcalMsg='';},ms||5000);}
+function headCalMove(){if(HCAL)return;if(!CAM.running){hcalMsg='Start the camera first (Switches & camera tab).';hcalDone(4000);return;}
+  const mode=S.head.mode,vb=HVERB[mode],sc=[],sm=[],t0=performance.now();let ph=-1;
+  const PH=[[2000,'Look straight ahead and keep still','Look straight'],[6000,vb+' slowly to the LEFT as far as is comfortable, then back',vb+' left and back'],[10000,'Now '+vb.toLowerCase()+' slowly to the RIGHT as far as is comfortable, then back',vb+' right and back']];
+  HCAL=setInterval(()=>{const el=performance.now()-t0,i=PH.findIndex(p=>el<p[0]);
+    if(i>=0){if(i!==ph){ph=i;say(PH[i][2]);}if(HEAD.ok)(i===0?sc:sm).push(HEAD.raw);hcalMsg=PH[i][1]+'… '+Math.ceil((PH[i][0]-el)/1000)+' s';return;}
+    clearInterval(HCAL);HCAL=null;
+    if(sc.length<5||sm.length<10)hcalMsg='Cannot see the face well enough – try again.';
+    else{const c=pctl(sc,.5),sd=Math.sqrt(avg(sc.map(x=>(x-c)*(x-c)))),n=c-pctl(sm,.04),p=pctl(sm,.96)-c,min=HBASE[mode]*.12;
+      if(n<min||p<min)hcalMsg='Not enough movement to the '+(n<min&&p<min?'left or right':n<min?'left':'right')+' – try again, a little further.';
+      else{S.head.centre[mode]=c;S.head.ext=S.head.ext||{};S.head.ext[mode]={n:+n.toFixed(2),p:+p.toFixed(2),when:Date.now()};S.head.reach=100;S.head.dead=clamp(Math.round(2.5*sd/Math.min(n,p)*100),4,30);HEAD.base=null;
+        const mx=Math.max(n,p),weak=Math.abs(n-p)/mx>.25?(n<p?' Left side was smaller – now boosted.':' Right side was smaller – now boosted.'):'';
+        hcalMsg='✓ Calibrated. Still zone '+S.head.dead+'%.'+weak;say('Done');sGood();}}
+    save();syncSetup();hcalDone(6000);},100);}
+async function headCentre(){if(HCAL)return;if(!CAM.running){HEAD.sim=0;hcalMsg='Camera off – centre reset for arrow keys.';hcalDone(3000);return;}
+  HCAL=-1;hcalMsg='Keep still, looking straight…';const smp=[];for(let k=0;k<15;k++){await wait(100);if(HEAD.ok)smp.push(HEAD.raw);}HCAL=null;
+  if(smp.length<5)hcalMsg='Cannot see a face – try again.';else{S.head.centre[S.head.mode]=avg(smp);HEAD.base=null;save();hcalMsg='✓ Centre set';sGood();}
+  hcalDone(3000);}
+$('hCal').onclick=headCalMove;$('hCentre').onclick=headCentre;$('hcal').onclick=e=>{e.stopPropagation();headCentre();};
+
+/* ===== live sensitivity strip (left edge, during activities) ===== */
+const MS=$('mstrip'),HLV=[10,15,20,30,40,55,70,85,100,130];let msKey='',msDrag=null;
+const thrLv=v=>clamp(Math.round(v*10),1,10),r2=v=>Math.round(v*100)/100;
+function hLv(){let b=0;HLV.forEach((v,k)=>{if(Math.abs(v-S.head.reach)<Math.abs(HLV[b]-S.head.reach))b=k;});return b+1;}
+const TK='<b class="mtk">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<i style="left:'+(n*10-5)+'%">'+n+'</i>').join('')+'</b>';
+function msRows(){if(SCREEN!=='play'||!CUR||C.mon===false||!CAM.running)return null;const d=CUR.def,nod=d.id==='nod';
+  return{sw:[0,1].filter(i=>(i===0||S.nsw===2)&&C.g[i]!=='off'),ha:(d.kind!=='sw'||(d.head&&CUR.o.mood==='head'))&&!nod,nod};}
+function msRender(r){let h='<div class="mshd">−  more sensitive · less sensitive  +</div>';
+  for(const i of r.sw)h+='<div class="mss"><div class="msl"><i class="msd" id="msd'+i+'"></i><b>Switch '+(i+1)+'</b><span>'+GEST[C.g[i]].l+'</span><span class="msv" id="msv'+i+'"></span></div><div class="msr"><button data-ms="dn" data-i="'+i+'" title="More sensitive (easier to trigger)">−</button><div class="msm" data-i="'+i+'" id="msm'+i+'"><em></em>'+TK+'<u></u></div><button data-ms="up" data-i="'+i+'" title="Less sensitive (harder to trigger)">+</button></div></div>';
+  if(r.ha)h+='<div class="mss"><div class="msl"><i class="msd" id="msdh"></i><b>Head</b><span>'+S.head.mode+'</span><span class="msv" id="msvh"></span></div><div class="msr"><button data-ms="hdn" title="More sensitive (smaller head movement)">−</button><div class="msm msh" id="msmh"><s></s>'+TK+'<em></em></div><button data-ms="hup" title="Less sensitive (bigger head movement)">+</button></div><div class="msr msz"><span>Still zone</span><button data-ms="zdn">−</button><span class="msv" id="msz"></span><button data-ms="zup">+</button></div></div>';
+  if(r.nod)h+='<div class="mss"><div class="msl"><i class="msd" id="msdn"></i><b>Nod</b><span class="msv" id="msvn"></span></div><div class="msr"><button data-ms="ndn" title="More sensitive (smaller nod)">−</button><div class="msm" id="msmn"><em></em>'+TK+'<u></u></div><button data-ms="nup" title="Less sensitive (bigger nod)">+</button></div></div>';
+  MS.innerHTML=h;}
+MS.addEventListener('click',e=>{const b=e.target.closest('button[data-ms]');if(!b)return;const a=b.dataset.ms,i=+b.dataset.i;
+  if(a==='dn')C.thr[i]=Math.max(.1,r2((thrLv(C.thr[i])-1)/10));else if(a==='up')C.thr[i]=Math.min(.95,r2((thrLv(C.thr[i])+1)/10));
+  else if(a==='hdn'||a==='hup')S.head.reach=HLV[clamp(hLv()-1+(a==='hup'?1:-1),0,9)];
+  else if(a==='zdn'||a==='zup')S.head.dead=clamp(S.head.dead+(a==='zup'?2:-2),0,40);
+  else if(a==='ndn'||a==='nup')S.head.nod=+clamp(S.head.nod+(a==='nup'?.005:-.005),.01,.1).toFixed(3);
+  else return;save();syncSetup();});
+const msSet=e=>{if(!msDrag)return;const r=msDrag.getBoundingClientRect(),f=clamp((e.clientX-r.left)/r.width,0,1);
+  if(msDrag.id==='msmn')S.head.nod=+clamp(f*.12,.01,.1).toFixed(3);else C.thr[+msDrag.dataset.i]=clamp(r2(f),.05,.95);syncSetup();};
+MS.addEventListener('pointerdown',e=>{const m=e.target.closest('.msm[data-i],#msmn');if(!m)return;msDrag=m;try{m.setPointerCapture(e.pointerId);}catch(_){}msSet(e);e.preventDefault();});
+MS.addEventListener('pointermove',e=>{if(msDrag)msSet(e);});
+const msEnd=()=>{if(msDrag){msDrag=null;save();}};MS.addEventListener('pointerup',msEnd);MS.addEventListener('pointercancel',msEnd);
+function monUpdate(){const r=msRows(),hb=$('hcal'),showH=!!(SCREEN==='play'&&CUR&&(CUR.def.kind!=='sw'||(CUR.def.head&&CUR.o.mood==='head'))&&CAM.running);
+  hb.style.display=showH?'block':'none';
+  if(showH){const t=hcalMsg||'⌖ Centre head';if(hb.textContent!==t)hb.textContent=t;hb.classList.toggle('busy',!!HCAL);hb.style.bottom=(C.prev?170:12)+'px';}
+  if(!r||!(r.sw.length||r.ha||r.nod)){if(MS.style.display!=='none')MS.style.display='none';return;}
+  const key=r.sw.join()+'|'+r.ha+'|'+r.nod+'|'+C.g.join()+'|'+S.head.mode;if(key!==msKey){msKey=key;msRender(r);}
+  if(MS.style.display!=='flex')MS.style.display='flex';
+  const setT=(id,t)=>{const el=$(id);if(el&&el.textContent!==t)el.textContent=t;};
+  for(const i of r.sw){const m=$('msm'+i);if(!m)continue;const v=clamp(CAM.ema[i],0,1);m.classList.toggle('hit',v>=C.thr[i]);m.querySelector('em').style.width=v*100+'%';m.querySelector('u').style.left=C.thr[i]*100+'%';$('msd'+i).classList.toggle('on',CAM.act[i]);setT('msv'+i,thrLv(C.thr[i])+'/10');}
+  if(r.ha){const m=$('msmh');if(m){const hs=headValue(),dot=m.querySelector('em'),z=m.querySelector('s');dot.style.left=(50+clamp(hs,-1,1)*48)+'%';dot.style.background=!HEAD.ok?'#777':Math.abs(hs)>.01?'#3ddc84':'#ff5252';z.style.left=(50-S.head.dead/2)+'%';z.style.width=S.head.dead+'%';$('msdh').classList.toggle('on',HEAD.ok);setT('msvh',hLv()+'/10');setT('msz',S.head.dead+'%');}}
+  if(r.nod){const m=$('msmn');if(m){m.querySelector('em').style.width=clamp(HEAD.nd/.12,0,1)*100+'%';m.querySelector('u').style.left=clamp(S.head.nod/.12,0,1)*100+'%';m.classList.toggle('hit',HEAD.nd>S.head.nod);$('msdn').classList.toggle('on',performance.now()-HEAD.nodT<300);setT('msvn',Math.round(S.head.nod*100)+'/10');}}}
 NODL.add(()=>{if(SCREEN==='setup'){$('nodLt').classList.add('on');setTimeout(()=>$('nodLt').classList.remove('on'),300);}});
-function setupLive(){const v=headValue();$('hcur').style.left=((v+1)/2*100)+'%';const dz=S.head.dead;$('hdz').style.left=(50-dz/2)+'%';$('hdz').style.width=dz+'%';
+function setupLive(){const v=headValue();{const t=hcalMsg||calInfo();if($('hMsg').textContent!==t)$('hMsg').textContent=t;}$('hcur').style.background=(CAM.running&&!HEAD.ok)?'#777':'';$('hcur').style.left=((v+1)/2*100)+'%';const dz=S.head.dead;$('hdz').style.left=(50-dz/2)+'%';$('hdz').style.width=dz+'%';
   $('nodM').style.width=clamp(HEAD.nd/0.12*100,0,100)+'%';}
 function buildActOpts(){$('actOpts').innerHTML=ACTS.map(a=>{const o=optsFor(a);return '<div class="box"><h3 style="margin-top:0">'+a.icon+' '+a.name+'</h3><div class="small">'+a.skill+'</div>'+
   Object.keys(a.opts).map(k=>{const sp=a.opts[k];return '<label class="f" style="margin-top:8px"><span>'+sp.l+'</span><select data-a="'+a.id+'" data-k="'+k+'">'+sp.v.map((v,j)=>'<option value="'+v+'"'+(String(o[k])===String(v)?' selected':'')+'>'+(sp.nm?sp.nm[j]:v)+'</option>').join('')+'</select></label>';}).join('')+'</div>';}).join('');}
