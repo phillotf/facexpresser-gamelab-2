@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#050308;overflow:hidden;font-family:Rajdhani,system-ui,sans-serif;color:#fff;user-select:none}
+#wrap{position:fixed;inset:0;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%;overflow:hidden;background:#000}
 #game{position:absolute;inset:0;width:1280px;height:720px}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center}
@@ -30,10 +31,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .camchip b{color:#7dff9a}
 .panel{background:linear-gradient(#1d0f18f2,#0e0710f2);border:3px solid #ffd23f55;border-radius:26px;padding:36px 60px;text-align:center;box-shadow:0 20px 80px #000}
 .row{display:flex;gap:26px;justify-content:center;margin-top:26px}
+#rot{position:fixed;inset:0;z-index:40;background:#0b0509;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:20px;color:#ffe2c0}
+@media (orientation:portrait) and (max-width:900px){body:not(.setup) #rot{display:flex}}
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="wrap"><div id="stage">
 <canvas id="game" width="1280" height="720"></canvas>
 
 <!-- HOME -->
@@ -75,40 +78,57 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="row"><button class="fx mid" data-act="again">PLAY AGAIN</button><button class="fx mid" data-act="home">MENU</button></div></div>
 </section>
 
+</div></div>
 <!-- SETUP -->
 <style>
-#setup{background:rgba(6,3,8,.9);justify-content:flex-start;padding-top:18px}
-.sp-head{width:1220px;display:flex;align-items:center;gap:12px}
-.sp-head h2{font-size:30px;color:#ffd23f;margin-right:auto}
-.tab{background:#2a1722;border:2px solid #4a2b3c;border-radius:12px;padding:8px 18px;font-size:20px;font-weight:700}
+#setup{position:fixed;inset:0;z-index:50;background:#0b0509;overflow:auto;display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:12px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
+#setup.on{display:flex}
+#setup *{box-sizing:border-box}
+.sp-head{width:100%;max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:-12px;background:#0b0509;padding:8px 0;z-index:2}
+.sp-head h2{font-size:24px;color:#ffd23f;margin-right:auto}
+.tab{background:#2a1722;border:2px solid #4a2b3c;border-radius:12px;padding:10px 16px;font-size:18px;font-weight:700;min-height:44px}
 .tab.sel{background:#ffd23f;color:#1a0a10;border-color:#ffd23f}
-.done{background:#3fbf6a;border:0;border-radius:12px;padding:10px 24px;font-size:20px;font-weight:700;color:#06210f}
-.sp-body{width:1220px;height:620px;margin-top:12px;overflow:auto;background:#140a10;border:2px solid #3a2230;border-radius:16px;padding:18px;box-sizing:border-box;font-size:18px}
+.done{background:#3fbf6a;border:0;border-radius:12px;padding:10px 22px;font-size:18px;font-weight:700;color:#06210f;min-height:44px}
+.sp-body{width:100%;max-width:1220px;margin:8px auto 0;background:#140a10;border:2px solid #3a2230;border-radius:16px;padding:16px;font-size:18px}
 .tp{display:none}.tp.on{display:block}
-.cols{display:grid;grid-template-columns:420px 1fr;gap:22px}
-#prev{width:400px;height:300px;border-radius:12px;background:#000;display:block}
-.btn{background:#2f1b28;border:2px solid #6a3d55;border-radius:10px;padding:8px 14px;font-size:18px;font-weight:700;margin:8px 8px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px}
+#prev{width:100%;max-width:400px;height:auto;aspect-ratio:4/3;border-radius:12px;background:#000;display:block}
+.btn{background:#2f1b28;border:2px solid #6a3d55;border-radius:10px;padding:8px 14px;font-size:17px;font-weight:700;margin:8px 8px 0 0;min-height:44px}
 .btn:hover{border-color:#ffd23f}
-.meter{display:grid;grid-template-columns:150px 1fr 150px 46px;align-items:center;gap:10px;padding:3px 0}
-.bar{height:16px;background:#2a1a24;border-radius:8px;position:relative;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:#6a8cff;border-radius:8px}
+.meter{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr) 44px minmax(0,170px);align-items:center;gap:10px;padding:5px 0}
+.bar{height:18px;background:#2a1a24;border-radius:9px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#6a8cff;border-radius:9px}
 .bar u{position:absolute;top:-2px;bottom:-2px;width:3px;background:#ffd23f}
 .meter.act .bar i{background:#4dff88}
 .meter.used span{color:#ffd23f}
-input[type=range]{width:150px;accent-color:#ffd23f}
-select{font:inherit;font-size:17px;background:#24131d;color:#fff;border:2px solid #5a344a;border-radius:8px;padding:4px 6px}
-table{border-collapse:collapse;width:100%}
+input[type=range]{width:100%;max-width:260px;accent-color:#ffd23f;height:32px}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;vertical-align:middle}
+select{font:inherit;font-size:16px;background:#24131d;color:#fff;border:2px solid #5a344a;border-radius:8px;padding:6px;max-width:100%}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
 td,th{padding:7px 8px;border-bottom:1px solid #3a2230;text-align:left}
 th{color:#ffcf8a;font-weight:700}
 .kchip{display:inline-block;background:#33202c;border-radius:6px;padding:2px 8px;margin:2px;font-size:15px}
-.opt{display:grid;grid-template-columns:260px 1fr;gap:10px 18px;align-items:center;max-width:900px}
+.opt{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px 18px;align-items:center;max-width:900px}
 .note{color:#d8b9c8;font-size:16px;margin:6px 0 14px}
-.fgrid{display:flex;gap:16px;flex-wrap:wrap}
-.fbox{width:170px;background:#22121c;border:2px solid #4a2b3c;border-radius:14px;padding:8px;text-align:center}
+.fgrid{display:flex;gap:14px;flex-wrap:wrap}
+.fbox{width:160px;background:#22121c;border:2px solid #4a2b3c;border-radius:14px;padding:8px;text-align:center}
 .fbox.on{border-color:#ffd23f}
-.fbox canvas{width:150px;height:190px}
+.fbox canvas{width:140px;height:177px}
 label{cursor:pointer}
+@media(max-width:820px){
+ .cols,.opt{grid-template-columns:minmax(0,1fr)}
+ .opt b{margin-top:8px}
+ .meter{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px}
+ .meter input{grid-column:1/-1;max-width:none}
+ .sp-head h2{width:100%;font-size:20px}
+ .tab{flex:1 1 auto;padding:8px 10px;font-size:16px}
+ .sp-body{padding:12px;font-size:17px}
+ .fbox{width:calc(50% - 7px)}
+ .fbox canvas{width:100%;height:auto}
+}
 </style>
+
 <section id="setup" class="scr">
   <div class="sp-head"><h2>SETUP (STAFF)</h2>
     <button class="tab sel" data-tab="tCam">Camera</button>
@@ -133,7 +153,7 @@ label{cursor:pointer}
         <b>Attack button mode</b><div><label><input type="radio" name="mode" value="1"> 1 press = 1 move</label> &nbsp; <label><input type="radio" name="mode" value="c"> Hold longer = next move</label></div>
         <b>Hold time for next move</b><div><input type="range" id="holdMs" min="300" max="1500" step="50"> <span id="holdV"></span> ms</div>
       </div>
-      <table><thead><tr><th>Action</th><th>Face control</th><th>Keys / switches</th><th></th></tr></thead><tbody id="ctlRows"></tbody></table>
+      <div class="tscroll"><table><thead><tr><th>Action</th><th>Face control</th><th>Keys / switches</th><th></th></tr></thead><tbody id="ctlRows"></tbody></table></div>
       <div class="note" style="margin-top:14px"><b>Move chains (hold mode):</b> Punch → Jab · Uppercut · Haymaker. Kick → Front kick · Roundhouse · Sweep. Special → Energy ball · Big blast · Super (needs full energy).<br>In 1-press mode, each new press gives the first move; pressing again during a move links the next hit.<br>In the air, punch or kick = flying kick. While ducking: punch = low punch, kick = sweep.<br><b>Defend</b> picks for you: jumps big blasts, ducks small ones and high kicks, otherwise blocks.</div>
     </div>
     <div class="tp" id="tGame"><div class="opt">
@@ -152,7 +172,7 @@ label{cursor:pointer}
     <div class="tp" id="tFig"><div class="note">Tick the fighters the player can choose. With one fighter ticked, PLAY starts the fight straight away.</div><div class="fgrid" id="fgrid"></div></div>
   </div>
 </section>
-</div>
+<div id="rot"><div><div style="font-size:64px">⟳</div><div class="bung" style="font-size:26px;margin:10px 0">Turn your phone sideways</div><div>The game plays in landscape. Setup works either way.</div><button class="btn" id="rotSetup" style="margin-top:22px;background:#2f1b28;border:2px solid #6a3d55;border-radius:12px;padding:12px 26px;font-size:20px;font-weight:700;color:#fff">⚙ Open setup</button></div></div>
 <video id="vid" playsinline muted style="display:none"></video>
 
 <script>
@@ -335,7 +355,7 @@ addEventListener('pointerdown',()=>ac());
 let screen='home',focusI=0,scanT=0;
 const MENUS=['home','select','pause','result'];
 function show(id){
- screen=id;$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+ screen=id;document.body.classList.toggle('setup',id==='setup');$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
  focusI=0;scanT=0;inLock=performance.now()+450;
  if(id==='home'){updHome();if(!G.demo)startDemo()}
  if(id==='select')buildCards();
@@ -366,7 +386,7 @@ function escape(){
  else if(screen==='select'||screen==='setup'||screen==='result')show('home');
 }
 $$('.scr').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('.fx');if(b)activate(b)}));
-$('#gear').onclick=()=>show('setup');
+$('#gear').onclick=()=>show('setup');$('#rotSetup').onclick=()=>show('setup');
 $('#camChip').onclick=()=>{ac();startCam()};
 const allowed=()=>{const a=S.allowed.filter(k=>CH[k]);return a.length?a:['ember']};
 function srcName(a){const m=S.map[a];return m&&m!=='off'?SRC[m]:''}
@@ -824,8 +844,8 @@ $('#bCam').onclick=()=>{ac();startCam()};
 $('#bCal').onclick=()=>{if(!face.ok){camStatus('No face found yet. Start the camera and sit in view.');return}let n=3;const tick=()=>{if(n>0){camStatus('Calibrating in '+n+'… relaxed face, look at the screen');n--;setTimeout(tick,1000)}else{S.calib={yaw:face.yaw,pitch:face.pitch,bs:Object.assign({},face.bs)};save();camStatus('Calibrated ✓')}};tick()};
 function buildMeters(){
  const used=new Set(Object.values(S.map));
- $('#meters').innerHTML=Object.keys(SRC).map(k=>{const mx=SMAX[k]||1;return`<div class="meter${used.has(k)?' used':''}" id="m_${k}"><span>${SRC[k]}</span><div class="bar"><i></i><u style="left:${S.th[k]/mx*100}%"></u></div><input type="range" min="0.02" max="${mx*.95}" step="0.01" value="${S.th[k]}" data-k="${k}"><small>${S.th[k].toFixed(2)}</small></div>`}).join('');
- $$('#meters input').forEach(inp=>inp.oninput=()=>{const k=inp.dataset.k,mx=SMAX[k]||1;S.th[k]=+inp.value;inp.parentNode.querySelector('u').style.left=S.th[k]/mx*100+'%';inp.nextElementSibling.textContent=S.th[k].toFixed(2);save()});
+ $('#meters').innerHTML=Object.keys(SRC).map(k=>{const mx=SMAX[k]||1;return`<div class="meter${used.has(k)?' used':''}" id="m_${k}"><span>${SRC[k]}</span><div class="bar"><i></i><u style="left:${S.th[k]/mx*100}%"></u></div><small>${S.th[k].toFixed(2)}</small><input type="range" min="0.02" max="${mx*.95}" step="0.01" value="${S.th[k]}" data-k="${k}"></div>`}).join('');
+ $$('#meters input').forEach(inp=>inp.oninput=()=>{const k=inp.dataset.k,mx=SMAX[k]||1;S.th[k]=+inp.value;inp.parentNode.querySelector('u').style.left=S.th[k]/mx*100+'%';inp.previousElementSibling.textContent=S.th[k].toFixed(2);save()});
  $('#invX').checked=S.invX;$('#invY').checked=S.invY;$('#dwell').value=S.dwell;$('#dwellV').textContent=S.dwell;
 }
 $('#invX').onchange=e=>{S.invX=e.target.checked;save()};$('#invY').onchange=e=>{S.invY=e.target.checked;save()};
